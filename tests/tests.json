@@ -1,0 +1,81 @@
+[
+  {
+    "name": "Browse safari experiences and destination details",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "homepage navigation",
+      "safari package cards",
+      "Kenya and Tanzania destination sections",
+      "six additional destination experiences",
+      "promotional safari poster collection"
+    ],
+    "description": "Verifies visitors can navigate safari information and view the expanded destination collection.",
+    "steps": [
+      "Open the home page",
+      "Navigate to the Safaris section",
+      "Open the destination section and review the six additional places",
+      "Open the Posters section and review the three safari poster cards"
+    ],
+    "expected": "Safari packages, Kenya and Tanzania sections, and destination cards for Mount Kenya, Kisumu, Naivasha, Nakuru, Mombasa and Mount Kilimanjaro are visible. Three promotional posters for the Masai Mara, Amboseli and Serengeti are displayed with booking enquiry links."
+  },
+  {
+    "name": "Submit a safari enquiry with required contact details",
+    "viewport": "desktop",
+    "covers": [
+      "booking enquiry form",
+      "required name and email validation",
+      "email enquiry handoff"
+    ],
+    "description": "Verifies the enquiry form requires key contact details and prepares an email enquiry.",
+    "steps": [
+      "Open the booking enquiry form",
+      "Submit with the name and email fields empty",
+      "Enter a name and valid email, then submit"
+    ],
+    "expected": "The empty submission is blocked by required-field validation. A completed enquiry opens an email draft addressed to luxurysafari@gmail.com."
+  },
+  {
+    "name": "Ask Eliakim AI about safari planning",
+    "viewport": "desktop",
+    "covers": [
+      "AI assistant launcher",
+      "AI chat conversation",
+      "safari and destination guidance",
+      "AI response rendering"
+    ],
+    "description": "Verifies a visitor can open the assistant, submit a safari question and see an AI-generated response.",
+    "steps": [
+      "Open the Eliakim AI Assistant from the floating launcher",
+      "Ask which safari destinations are available in Kenya and Tanzania",
+      "Wait for the assistant response"
+    ],
+    "expected": "The chat displays an assistant response relevant to Eliakim Luxury Safari destinations and keeps the conversation visible."
+  },
+  {
+    "name": "Show a retry message when the AI service is unavailable",
+    "viewport": "mobile",
+    "covers": [
+      "AI request failure handling",
+      "assistant error message",
+      "mobile chat layout"
+    ],
+    "description": "Verifies the assistant displays a clear recovery message when its chat endpoint fails.",
+    "qa_faults": [
+      {
+        "method": "POST",
+        "path": "/api/chat",
+        "status": 500,
+        "body_json": {
+          "error": "simulated_failure"
+        }
+      }
+    ],
+    "steps": [
+      "Open the website on a mobile viewport",
+      "Open Eliakim AI Assistant",
+      "Send a safari question while the chat endpoint returns an error"
+    ],
+    "expected": "A visible message explains that the assistant is temporarily unavailable and directs the visitor to WhatsApp or retry."
+  }
+]
